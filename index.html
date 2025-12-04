@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Camera + Location Capture</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        video, canvas { width: 100%; max-width: 350px; }
+    </style>
+</head>
+<body>
+
+<h2>Camera + Location Test (With Your Permission)</h2>
+
+<button id="startBtn">Start</button>
+
+<br><br>
+
+<video id="video" autoplay playsinline></video>
+<canvas id="canvas"></canvas>
+
+<p id="location"></p>
+
+<script>
+// Camera Access
+document.getElementById("startBtn").onclick = async function () {
+    // CAMERA
+    try {
+        let stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        let video = document.getElementById("video");
+        video.srcObject = stream;
+
+        setTimeout(() => {
+            let canvas = document.getElementById("canvas");
+            canvas.getContext('2d').drawImage(video, 0, 0, 350, 260);
+        }, 3000);
+    } catch (err) {
+        alert("Camera permission denied!");
+    }
+
+    // LOCATION
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+            document.getElementById("location").innerText =
+                "Your Location → Latitude: " + pos.coords.latitude +
+                ", Longitude: " + pos.coords.longitude;
+        });
+    } else {
+        alert("Geolocation not supported!");
+    }
+};
+</script>
+
+</body>
+</html>
